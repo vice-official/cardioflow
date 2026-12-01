@@ -1,0 +1,7 @@
+{
+  "synthetic": true,
+  "chart_reference": "SYNTHETIC-CARD-PRIVATE-MARKER",
+  "raw_excerpt": "Вымышленный Пациент Демо; контакты sample@example.invalid. Синтетическое наблюдение.",
+  "recent_care_plan_change": true,
+  "clinician_focus": "pressure_trend"
+}

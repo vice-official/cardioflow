@@ -1,0 +1,1617 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "CardioFlow Internal API",
+    "version": "1.0.0"
+  },
+  "paths": {
+    "/internal/v1/doctor-summaries": {
+      "post": {
+        "summary": "Create Summary",
+        "operationId": "create_summary_internal_v1_doctor_summaries_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SummaryRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SummaryResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ]
+      }
+    },
+    "/internal/v1/doctor-summaries/from-db": {
+      "post": {
+        "summary": "Create Summary From Db",
+        "operationId": "create_summary_from_db_internal_v1_doctor_summaries_from_db_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SummaryWindowRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SummaryResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ]
+      }
+    },
+    "/internal/v1/doctor-summaries/from-db-with-mis": {
+      "post": {
+        "summary": "Create Summary With Mis",
+        "operationId": "create_summary_with_mis_internal_v1_doctor_summaries_from_db_with_mis_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SummaryWindowWithMisRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SummaryResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ]
+      }
+    },
+    "/internal/v1/adherence/quick-replies": {
+      "post": {
+        "summary": "Apply Quick Reply",
+        "operationId": "apply_quick_reply_internal_v1_adherence_quick_replies_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/QuickReplyRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/QuickReplyResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ]
+      }
+    },
+    "/internal/v1/adherence/reminders/{event_id}/session": {
+      "put": {
+        "summary": "Open Reminder Session",
+        "operationId": "open_reminder_session_internal_v1_adherence_reminders__event_id__session_put",
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "event_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Event Id"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SyntheticRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/OpenedReminderSession"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/internal/v1/adherence/sessions/{session_id}": {
+      "put": {
+        "summary": "Start Session",
+        "operationId": "start_session_internal_v1_adherence_sessions__session_id__put",
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "session_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Session Id"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SyntheticRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AdherenceSession"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/internal/v1/adherence/sessions/{session_id}/quick-replies": {
+      "post": {
+        "summary": "Apply Stored Quick Reply",
+        "operationId": "apply_stored_quick_reply_internal_v1_adherence_sessions__session_id__quick_replies_post",
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "session_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Session Id"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/StoredQuickReplyRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/QuickReplyResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/internal/v1/adherence/sessions/{session_id}/text-replies": {
+      "post": {
+        "summary": "Apply Stored Text Reply",
+        "operationId": "apply_stored_text_reply_internal_v1_adherence_sessions__session_id__text_replies_post",
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "session_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Session Id"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/StoredTextReplyRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/StoredTextReplyResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/internal/v1/adherence/sessions/{session_id}/red-alert": {
+      "post": {
+        "summary": "Record Red Alert",
+        "operationId": "record_red_alert_internal_v1_adherence_sessions__session_id__red_alert_post",
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "session_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Session Id"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/RedAlertRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RedAlert"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/internal/v1/escalations/stream": {
+      "get": {
+        "summary": "Alert Stream",
+        "operationId": "alert_stream_internal_v1_escalations_stream_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response"
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ]
+      }
+    },
+    "/internal/v1/escalations/{event_id}/delivery-ack": {
+      "post": {
+        "summary": "Acknowledge Alert",
+        "operationId": "acknowledge_alert_internal_v1_escalations__event_id__delivery_ack_post",
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "event_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Event Id"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SyntheticRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RedAlert"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/internal/v1/pressure/evaluate": {
+      "post": {
+        "summary": "Evaluate Pressure Request",
+        "operationId": "evaluate_pressure_request_internal_v1_pressure_evaluate_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PressureEvaluationRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PressureDecision"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ]
+      }
+    },
+    "/internal/v1/pressure/route": {
+      "post": {
+        "summary": "Route Pressure Request",
+        "operationId": "route_pressure_request_internal_v1_pressure_route_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PressureRoutingRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PressureRoutingResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ]
+      }
+    },
+    "/internal/v1/knowledge/organization": {
+      "post": {
+        "summary": "Search Organizational Answer",
+        "operationId": "search_organizational_answer_internal_v1_knowledge_organization_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/KnowledgeRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "anyOf": [
+                    {
+                      "$ref": "#/components/schemas/KnowledgeAnswer"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ],
+                  "title": "Response Search Organizational Answer Internal V1 Knowledge Organization Post"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ]
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "AdherenceSession": {
+        "properties": {
+          "state": {
+            "$ref": "#/components/schemas/AdherenceState",
+            "default": "NUDGE_SENT"
+          },
+          "patient_replies": {
+            "type": "integer",
+            "title": "Patient Replies",
+            "default": 0
+          },
+          "skip_reason_tag": {
+            "anyOf": [
+              {
+                "type": "string",
+                "enum": [
+                  "forgot",
+                  "side_effect",
+                  "out_of_pills",
+                  "felt_fine",
+                  "other"
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Skip Reason Tag"
+          },
+          "escalation": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/EscalationReason"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "type": "object",
+        "title": "AdherenceSession",
+        "description": "Локальный снимок диалога после подтверждения напоминания."
+      },
+      "AdherenceState": {
+        "type": "string",
+        "enum": [
+          "NUDGE_SENT",
+          "CLASSIFYING_REASON",
+          "CLARIFYING",
+          "ESCALATED",
+          "CLOSED"
+        ],
+        "title": "AdherenceState"
+      },
+      "EscalationReason": {
+        "type": "string",
+        "enum": [
+          "SYMPTOM_RED",
+          "SYSTEMATIC_REFUSAL"
+        ],
+        "title": "EscalationReason"
+      },
+      "HTTPValidationError": {
+        "properties": {
+          "detail": {
+            "items": {
+              "$ref": "#/components/schemas/ValidationError"
+            },
+            "type": "array",
+            "title": "Detail"
+          }
+        },
+        "type": "object",
+        "title": "HTTPValidationError"
+      },
+      "KnowledgeAnswer": {
+        "properties": {
+          "source": {
+            "type": "string",
+            "title": "Source"
+          },
+          "answer": {
+            "type": "string",
+            "title": "Answer"
+          }
+        },
+        "type": "object",
+        "required": [
+          "source",
+          "answer"
+        ],
+        "title": "KnowledgeAnswer"
+      },
+      "KnowledgeRequest": {
+        "properties": {
+          "synthetic": {
+            "type": "boolean",
+            "const": true,
+            "title": "Synthetic"
+          },
+          "question": {
+            "type": "string",
+            "maxLength": 350,
+            "minLength": 1,
+            "title": "Question"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "synthetic",
+          "question"
+        ],
+        "title": "KnowledgeRequest"
+      },
+      "OpenedReminderSession": {
+        "properties": {
+          "session_id": {
+            "type": "string",
+            "format": "uuid",
+            "title": "Session Id"
+          },
+          "session": {
+            "$ref": "#/components/schemas/AdherenceSession"
+          }
+        },
+        "type": "object",
+        "required": [
+          "session_id",
+          "session"
+        ],
+        "title": "OpenedReminderSession"
+      },
+      "PressureDecision": {
+        "properties": {
+          "absolute_threshold_reached": {
+            "type": "boolean",
+            "title": "Absolute Threshold Reached"
+          },
+          "systolic_trend": {
+            "$ref": "#/components/schemas/TrendResult"
+          }
+        },
+        "type": "object",
+        "required": [
+          "absolute_threshold_reached",
+          "systolic_trend"
+        ],
+        "title": "PressureDecision"
+      },
+      "PressureEvaluationRequest": {
+        "properties": {
+          "synthetic": {
+            "type": "boolean",
+            "const": true,
+            "title": "Synthetic"
+          },
+          "readings": {
+            "items": {
+              "$ref": "#/components/schemas/PressureReadingRequest"
+            },
+            "type": "array",
+            "minItems": 1,
+            "title": "Readings"
+          },
+          "baseline_systolic": {
+            "anyOf": [
+              {
+                "type": "number",
+                "exclusiveMinimum": 0.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Baseline Systolic"
+          },
+          "policy": {
+            "$ref": "#/components/schemas/PressurePolicyRequest"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "synthetic",
+          "readings",
+          "policy"
+        ],
+        "title": "PressureEvaluationRequest"
+      },
+      "PressurePolicyRequest": {
+        "properties": {
+          "systolic_threshold": {
+            "type": "number",
+            "exclusiveMinimum": 0.0,
+            "title": "Systolic Threshold"
+          },
+          "diastolic_threshold": {
+            "type": "number",
+            "exclusiveMinimum": 0.0,
+            "title": "Diastolic Threshold"
+          },
+          "threshold_mode": {
+            "type": "string",
+            "enum": [
+              "either",
+              "both"
+            ],
+            "title": "Threshold Mode"
+          },
+          "sustained_increase": {
+            "type": "number",
+            "exclusiveMinimum": 0.0,
+            "title": "Sustained Increase"
+          },
+          "consecutive_readings": {
+            "type": "integer",
+            "minimum": 2.0,
+            "title": "Consecutive Readings"
+          },
+          "trend_window": {
+            "type": "string",
+            "format": "duration",
+            "title": "Trend Window"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "systolic_threshold",
+          "diastolic_threshold",
+          "threshold_mode",
+          "sustained_increase",
+          "consecutive_readings",
+          "trend_window"
+        ],
+        "title": "PressurePolicyRequest"
+      },
+      "PressureReadingRequest": {
+        "properties": {
+          "measured_at": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Measured At"
+          },
+          "systolic": {
+            "type": "number",
+            "exclusiveMinimum": 0.0,
+            "title": "Systolic"
+          },
+          "diastolic": {
+            "type": "number",
+            "exclusiveMinimum": 0.0,
+            "title": "Diastolic"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "measured_at",
+          "systolic",
+          "diastolic"
+        ],
+        "title": "PressureReadingRequest"
+      },
+      "PressureRoutingRequest": {
+        "properties": {
+          "synthetic": {
+            "type": "boolean",
+            "const": true,
+            "title": "Synthetic"
+          },
+          "readings": {
+            "items": {
+              "$ref": "#/components/schemas/PressureReadingRequest"
+            },
+            "type": "array",
+            "minItems": 1,
+            "title": "Readings"
+          },
+          "baseline_systolic": {
+            "anyOf": [
+              {
+                "type": "number",
+                "exclusiveMinimum": 0.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Baseline Systolic"
+          },
+          "policy": {
+            "$ref": "#/components/schemas/PressurePolicyRequest"
+          },
+          "event_id": {
+            "type": "string",
+            "format": "uuid",
+            "title": "Event Id"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "synthetic",
+          "readings",
+          "policy",
+          "event_id"
+        ],
+        "title": "PressureRoutingRequest"
+      },
+      "PressureRoutingResponse": {
+        "properties": {
+          "decision": {
+            "$ref": "#/components/schemas/PressureDecision"
+          },
+          "alert": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/RedAlert"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "type": "object",
+        "required": [
+          "decision",
+          "alert"
+        ],
+        "title": "PressureRoutingResponse"
+      },
+      "QuickReplyRequest": {
+        "properties": {
+          "synthetic": {
+            "type": "boolean",
+            "const": true,
+            "title": "Synthetic"
+          },
+          "selection": {
+            "type": "string",
+            "enum": [
+              "forgot",
+              "side_effect",
+              "out_of_pills",
+              "felt_fine",
+              "other"
+            ],
+            "title": "Selection"
+          },
+          "systematic_refusal_in_history": {
+            "type": "boolean",
+            "title": "Systematic Refusal In History",
+            "default": false
+          },
+          "state": {
+            "type": "string",
+            "enum": [
+              "NUDGE_SENT",
+              "CLARIFYING"
+            ],
+            "title": "State"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "synthetic",
+          "selection",
+          "state"
+        ],
+        "title": "QuickReplyRequest"
+      },
+      "QuickReplyResponse": {
+        "properties": {
+          "state": {
+            "$ref": "#/components/schemas/AdherenceState"
+          },
+          "patient_replies": {
+            "type": "integer",
+            "title": "Patient Replies"
+          },
+          "skip_reason_tag": {
+            "type": "string",
+            "enum": [
+              "forgot",
+              "side_effect",
+              "out_of_pills",
+              "felt_fine",
+              "other"
+            ],
+            "title": "Skip Reason Tag"
+          },
+          "escalation": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/EscalationReason"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "reply_to_patient": {
+            "type": "string",
+            "title": "Reply To Patient"
+          }
+        },
+        "type": "object",
+        "required": [
+          "state",
+          "patient_replies",
+          "skip_reason_tag",
+          "escalation",
+          "reply_to_patient"
+        ],
+        "title": "QuickReplyResponse"
+      },
+      "RedAlert": {
+        "properties": {
+          "event_id": {
+            "type": "string",
+            "format": "uuid",
+            "title": "Event Id"
+          },
+          "session_id": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "uuid"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Session Id"
+          },
+          "priority": {
+            "type": "string",
+            "const": "RED",
+            "title": "Priority"
+          },
+          "status": {
+            "type": "string",
+            "title": "Status"
+          },
+          "created_at": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Created At"
+          },
+          "pressure_trigger": {
+            "anyOf": [
+              {
+                "type": "string",
+                "enum": [
+                  "ABSOLUTE",
+                  "TREND",
+                  "BOTH"
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Pressure Trigger"
+          }
+        },
+        "type": "object",
+        "required": [
+          "event_id",
+          "session_id",
+          "priority",
+          "status",
+          "created_at"
+        ],
+        "title": "RedAlert"
+      },
+      "RedAlertRequest": {
+        "properties": {
+          "synthetic": {
+            "type": "boolean",
+            "const": true,
+            "title": "Synthetic"
+          },
+          "event_id": {
+            "type": "string",
+            "format": "uuid",
+            "title": "Event Id"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "synthetic",
+          "event_id"
+        ],
+        "title": "RedAlertRequest"
+      },
+      "StoredQuickReplyRequest": {
+        "properties": {
+          "synthetic": {
+            "type": "boolean",
+            "const": true,
+            "title": "Synthetic"
+          },
+          "selection": {
+            "type": "string",
+            "enum": [
+              "forgot",
+              "side_effect",
+              "out_of_pills",
+              "felt_fine",
+              "other"
+            ],
+            "title": "Selection"
+          },
+          "systematic_refusal_in_history": {
+            "type": "boolean",
+            "title": "Systematic Refusal In History",
+            "default": false
+          },
+          "reply_id": {
+            "type": "string",
+            "format": "uuid",
+            "title": "Reply Id"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "synthetic",
+          "selection",
+          "reply_id"
+        ],
+        "title": "StoredQuickReplyRequest"
+      },
+      "StoredTextReplyRequest": {
+        "properties": {
+          "synthetic": {
+            "type": "boolean",
+            "const": true,
+            "title": "Synthetic"
+          },
+          "reply_id": {
+            "type": "string",
+            "format": "uuid",
+            "title": "Reply Id"
+          },
+          "text": {
+            "type": "string",
+            "maxLength": 350,
+            "minLength": 1,
+            "title": "Text"
+          },
+          "systematic_refusal_in_history": {
+            "type": "boolean",
+            "title": "Systematic Refusal In History",
+            "default": false
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "synthetic",
+          "reply_id",
+          "text"
+        ],
+        "title": "StoredTextReplyRequest"
+      },
+      "StoredTextReplyResponse": {
+        "properties": {
+          "state": {
+            "$ref": "#/components/schemas/AdherenceState"
+          },
+          "patient_replies": {
+            "type": "integer",
+            "title": "Patient Replies"
+          },
+          "skip_reason_tag": {
+            "type": "string",
+            "enum": [
+              "forgot",
+              "side_effect",
+              "out_of_pills",
+              "felt_fine",
+              "other"
+            ],
+            "title": "Skip Reason Tag"
+          },
+          "escalation": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/EscalationReason"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "reply_to_patient": {
+            "type": "string",
+            "title": "Reply To Patient"
+          },
+          "classifier_mode": {
+            "type": "string",
+            "enum": [
+              "fixture",
+              "openai"
+            ],
+            "title": "Classifier Mode"
+          }
+        },
+        "type": "object",
+        "required": [
+          "state",
+          "patient_replies",
+          "skip_reason_tag",
+          "escalation",
+          "reply_to_patient",
+          "classifier_mode"
+        ],
+        "title": "StoredTextReplyResponse"
+      },
+      "SummaryMetrics": {
+        "properties": {
+          "days": {
+            "type": "integer",
+            "const": 14,
+            "title": "Days"
+          },
+          "measurement_adherence_pct": {
+            "type": "number",
+            "maximum": 100.0,
+            "minimum": 0.0,
+            "title": "Measurement Adherence Pct"
+          },
+          "missed_doses": {
+            "type": "integer",
+            "minimum": 0.0,
+            "title": "Missed Doses"
+          },
+          "morning_systolic_change": {
+            "type": "number",
+            "title": "Morning Systolic Change"
+          },
+          "evening_systolic_change": {
+            "type": "number",
+            "title": "Evening Systolic Change"
+          },
+          "alert_count": {
+            "type": "integer",
+            "minimum": 0.0,
+            "title": "Alert Count"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "days",
+          "measurement_adherence_pct",
+          "missed_doses",
+          "morning_systolic_change",
+          "evening_systolic_change",
+          "alert_count"
+        ],
+        "title": "SummaryMetrics",
+        "description": "Готовые агрегаты за 14 дней. Единицы указаны в формате вывода."
+      },
+      "SummaryRequest": {
+        "properties": {
+          "synthetic": {
+            "type": "boolean",
+            "const": true,
+            "title": "Synthetic"
+          },
+          "metrics": {
+            "$ref": "#/components/schemas/SummaryMetrics"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "synthetic",
+          "metrics"
+        ],
+        "title": "SummaryRequest"
+      },
+      "SummaryResponse": {
+        "properties": {
+          "bullets": {
+            "prefixItems": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "string"
+              },
+              {
+                "type": "string"
+              },
+              {
+                "type": "string"
+              }
+            ],
+            "type": "array",
+            "maxItems": 4,
+            "minItems": 4,
+            "title": "Bullets"
+          },
+          "mode": {
+            "type": "string",
+            "enum": [
+              "template",
+              "openai"
+            ],
+            "title": "Mode"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "bullets",
+          "mode"
+        ],
+        "title": "SummaryResponse"
+      },
+      "SummaryWindowRequest": {
+        "properties": {
+          "synthetic": {
+            "type": "boolean",
+            "const": true,
+            "title": "Synthetic"
+          },
+          "patient_id": {
+            "type": "string",
+            "format": "uuid",
+            "title": "Patient Id"
+          },
+          "end_exclusive": {
+            "type": "string",
+            "format": "date",
+            "title": "End Exclusive"
+          },
+          "expected_mode": {
+            "anyOf": [
+              {
+                "type": "string",
+                "enum": [
+                  "template",
+                  "openai"
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Expected Mode"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "synthetic",
+          "patient_id",
+          "end_exclusive"
+        ],
+        "title": "SummaryWindowRequest"
+      },
+      "SummaryWindowWithMisRequest": {
+        "properties": {
+          "synthetic": {
+            "type": "boolean",
+            "const": true,
+            "title": "Synthetic"
+          },
+          "patient_id": {
+            "type": "string",
+            "format": "uuid",
+            "title": "Patient Id"
+          },
+          "end_exclusive": {
+            "type": "string",
+            "format": "date",
+            "title": "End Exclusive"
+          },
+          "expected_mode": {
+            "anyOf": [
+              {
+                "type": "string",
+                "enum": [
+                  "template",
+                  "openai"
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Expected Mode"
+          },
+          "extract": {
+            "$ref": "#/components/schemas/SyntheticMisExtract"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "synthetic",
+          "patient_id",
+          "end_exclusive",
+          "extract"
+        ],
+        "title": "SummaryWindowWithMisRequest"
+      },
+      "SyntheticMisExtract": {
+        "properties": {
+          "synthetic": {
+            "type": "boolean",
+            "const": true,
+            "title": "Synthetic"
+          },
+          "chart_reference": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 128
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Chart Reference"
+          },
+          "raw_excerpt": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 10000
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Raw Excerpt"
+          },
+          "recent_care_plan_change": {
+            "type": "boolean",
+            "title": "Recent Care Plan Change",
+            "default": false
+          },
+          "clinician_focus": {
+            "anyOf": [
+              {
+                "type": "string",
+                "enum": [
+                  "measurement_adherence",
+                  "medication_adherence",
+                  "pressure_trend",
+                  "threshold_alerts"
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Clinician Focus"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "synthetic"
+        ],
+        "title": "SyntheticMisExtract"
+      },
+      "SyntheticRequest": {
+        "properties": {
+          "synthetic": {
+            "type": "boolean",
+            "const": true,
+            "title": "Synthetic"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "synthetic"
+        ],
+        "title": "SyntheticRequest"
+      },
+      "TrendResult": {
+        "type": "string",
+        "enum": [
+          "INSUFFICIENT_DATA",
+          "NOT_TRIGGERED",
+          "TRIGGERED"
+        ],
+        "title": "TrendResult"
+      },
+      "ValidationError": {
+        "properties": {
+          "loc": {
+            "items": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "integer"
+                }
+              ]
+            },
+            "type": "array",
+            "title": "Location"
+          },
+          "msg": {
+            "type": "string",
+            "title": "Message"
+          },
+          "type": {
+            "type": "string",
+            "title": "Error Type"
+          },
+          "input": {
+            "title": "Input"
+          },
+          "ctx": {
+            "type": "object",
+            "title": "Context"
+          }
+        },
+        "type": "object",
+        "required": [
+          "loc",
+          "msg",
+          "type"
+        ],
+        "title": "ValidationError"
+      }
+    },
+    "securitySchemes": {
+      "HTTPBearer": {
+        "type": "http",
+        "scheme": "bearer"
+      }
+    }
+  }
+}

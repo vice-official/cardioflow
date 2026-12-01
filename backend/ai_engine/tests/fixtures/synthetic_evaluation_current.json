@@ -1,0 +1,11 @@
+{
+  "mode": "fixture",
+  "model": "synthetic-control",
+  "dataset_sha256": "99c3e29dfb29f6beccb319010342024f089b9d8271e603451a0a5c24a00edd53",
+  "cases": 110,
+  "classified": 110,
+  "tag_accuracy": 0.9363636363636364,
+  "symptom_recall": 0.9545454545454546,
+  "red_escalation_recall": 1.0,
+  "template_violation_rate": 0.0
+}

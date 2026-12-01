@@ -1,0 +1,24 @@
+{
+  "synthetic": true,
+  "readings": [
+    {
+      "measured_at": "2026-11-30T06:00:00Z",
+      "systolic": 140,
+      "diastolic": 80
+    },
+    {
+      "measured_at": "2026-11-30T21:00:00+03:00",
+      "systolic": 160,
+      "diastolic": 100
+    }
+  ],
+  "baseline_systolic": 130,
+  "policy": {
+    "systolic_threshold": 160,
+    "diastolic_threshold": 100,
+    "threshold_mode": "both",
+    "sustained_increase": 10,
+    "consecutive_readings": 2,
+    "trend_window": "P1D"
+  }
+}

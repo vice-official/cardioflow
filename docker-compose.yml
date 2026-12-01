@@ -1,0 +1,64 @@
+services:
+  db:
+    image: timescale/timescaledb:latest-pg16
+    container_name: cardioflow_db
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-cardioflow}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-cardioflow_secret}
+      POSTGRES_DB: ${POSTGRES_DB:-cardioflow_db}
+    ports:
+      - "5432:5432"
+    volumes:
+      - pg_data:/var/lib/postgresql/data
+      - ./backend/migrations/init.sql:/docker-entrypoint-initdb.d/init.sql
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-cardioflow} -d ${POSTGRES_DB:-cardioflow_db}"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  redis:
+    image: redis:7-alpine
+    container_name: cardioflow_redis
+    ports:
+      - "6379:6379"
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 3s
+      retries: 5
+
+  backend:
+    build:
+      context: ./backend
+    container_name: cardioflow_backend
+    env_file:
+      - .env
+    ports:
+      - "8000:8000"
+    depends_on:
+      db:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+
+  doctor-dashboard:
+    build:
+      context: ./frontend/doctor-dashboard
+    container_name: cardioflow_doctor_ui
+    ports:
+      - "3000:80"
+    depends_on:
+      - backend
+
+  patient-pwa:
+    build:
+      context: ./frontend/patient-pwa
+    container_name: cardioflow_patient_ui
+    ports:
+      - "3001:80"
+    depends_on:
+      - backend
+
+volumes:
+  pg_data:

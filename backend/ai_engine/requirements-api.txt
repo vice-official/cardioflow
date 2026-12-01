@@ -1,0 +1,8 @@
+pydantic>=2,<3
+fastapi>=0.115,<1
+uvicorn>=0.34,<1
+langgraph>=1.2,<2
+langsmith>=0.14,<1
+redis>=6,<8
+psycopg[binary]>=3.2,<4
+httpx>=0.28,<1
